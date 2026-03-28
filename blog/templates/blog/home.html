@@ -1,0 +1,27 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+  <h1>Recent Posts</h1>
+<div  class="post-container">
+  {% if posts %}
+    {% for post in posts %}
+      <div class="post">
+        <h2><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h2>
+        <p>
+          <strong>By {{ post.author.username }}</strong> • {{ post.created_date|date:'d M Y, h:i A' }}
+        </p>
+        <p>{{ post.content|truncatewords:60 }}</p>
+        <a href="{% url 'post_detail' post.pk %}">Read More →</a>
+      </div>
+    {% endfor %}
+  </div>
+  {% else %}
+ 
+    <p>No posts yet. Be the first to create one!</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'blog/base.html' %}
+
+{% block content %}
+  <div style="max-width: 800px; margin: 40px auto; background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1);">
+    <h2 style="text-align: center; margin-bottom: 30px;">Create New Post</h2>
+
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div style="margin-bottom: 20px;">
+        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Title</label>
+        {{ form.title }}
+      </div>
+
+      <div style="margin-bottom: 25px;">
+        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Content</label>
+        {{ form.content }}
+      </div>
+
+      <!-- Image Upload Field (Extra Feature) -->
+      <div style="margin-bottom: 25px;">
+        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Image (Optional)</label>
+        <input type="file" name="image" accept="image/*" style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px;" />
+      </div>
+
+      <div style="text-align: right; margin-top: 30px;">
+        <a href="/" style="padding: 12px 25px; color: #666; text-decoration: none; margin-right: 10px;">Cancel</a>
+        <button type="submit" style="background: #1e88e5; color: white; border: none; padding: 12px 30px; border-radius: 8px; font-size: 16px; cursor: pointer;">Publish Post</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}

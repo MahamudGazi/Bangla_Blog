@@ -1,0 +1,34 @@
+{% extends 'blog/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
+{% block title %}Login - Bangla_Blog{% endblock %}
+
+{% block content %}
+<div class="auth-card">
+    <div class="auth-icon">👤🔒</div>
+    <h2>Login</h2>
+
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        <label>Username</label>
+        {{ form.username }}
+        
+        <label>Password</label>
+        {{ form.password }}
+
+        <button type="submit" class="auth-btn">Login</button>
+    </form>
+
+    <p style="margin-top: 25px;">
+        Don't have an account? 
+        <a href="{% url 'register' %}" style="color: #3b82f6; font-weight: 600;">Register Now</a>
+    </p>
+
+    {% if form.errors %}
+        <p style="color: red; margin-top: 15px;">{{ form.errors }}</p>
+    {% endif %}
+</div>
+{% endblock %}
